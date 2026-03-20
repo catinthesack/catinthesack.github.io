@@ -5,6 +5,7 @@ baseurl: ""
 
 markdown: kramdown
 highlighter: rouge
+future: true
 
 permalink: /:title/
 
