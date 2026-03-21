@@ -6,6 +6,17 @@ title: Hardware Video Encoding in macOS VMs on Apple Silicon
 
 VideoToolbox inside a Virtualization.framework VM falls back to software encoders. The host's Apple Video Encoder (AVE) sits idle. Here's how to enable paravirtualized hardware encoding for H.264, HEVC, and ProRes.
 
+Two VMs running simultaneously on a MacBook Air M4 (16 GB), accessed via RustDesk from an iPad Pro 12.9":
+
+![MacBook Air M4 host -- Activity Monitor showing two VM service processes](/assets/avm-host.png)
+*Host: two VMs running simultaneously, streamed via AV1*
+
+![Desirable Clam VM -- OpenClaw control panel](/assets/avm-desirable-clam.png)
+*Guest "Desirable Clam" running OpenClaw, streamed via H.265*
+
+![Serious Barracuda VM -- YouTube in Safari](/assets/avm-serious-barracuda.png)
+*Guest "Serious Barracuda" playing YouTube, streamed via H.265*
+
 ## The Problem
 
 `VTCopyVideoEncoderList` inside a macOS VM shows only software encoders:
@@ -195,7 +206,7 @@ The Virtualization.framework XPC service (AVP = Apple Virtualization Platform) g
 | `com.apple.virtualization.avp.configuration-registers` | Configuration registers |
 | `com.apple.virtualization.avp.ctrr-device` | CTRR device |
 
-The Neural Engine device (`_VZMacNeuralEngineDeviceConfiguration`) uses the guest-side kext `AppleVirtIONeuralEngineDevice.kext`, which ships with macOS. When attached, it exposes the host's ANE to the guest via VirtIO, allowing Core ML workloads to dispatch to hardware.
+The Neural Engine device (`_VZMacNeuralEngineDeviceConfiguration`) has a corresponding guest-side kext `AppleVirtIONeuralEngineDevice.kext` that ships with macOS. I haven't been able to get it working yet -- the configuration is accepted and the VM starts, but the ANE driver never loads in the guest. The class has a unique `_signatureMismatchAllowed` property that the other accelerator configs lack, but setting it to `true` causes `vm.start()` to fail with an internal error.
 
 ---
 
