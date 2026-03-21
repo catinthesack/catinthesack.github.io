@@ -4,9 +4,14 @@ title: "Oompa Loompa: A Linux Desktop Container for Coding Agents"
 
 # Oompa Loompa: A Linux Desktop Container for Coding Agents
 
+![Oompa Loompa](/assets/oompa-loompa.png)
+
 > Oompa Loompa, do-ba-dee-doo. Put four AI agents in a container for you. Claude, Copilot, Codex, Gemini too -- they'll code your app while you go get food.
 
 [Oompa Loompa](https://github.com/catinthesack/Oompa-Loompa) is a Podman container that bundles four coding agent CLIs -- Claude Code, GitHub Copilot CLI, OpenAI Codex CLI, and Google Gemini CLI -- inside a full Linux desktop environment with Fluxbox, noVNC, and browsers.
+
+![Claude Code running inside Oompa Loompa via noVNC](/assets/oompa-loompa-desktop.png)
+*Claude Code running inside the container, accessed via noVNC*
 
 ## Why
 
