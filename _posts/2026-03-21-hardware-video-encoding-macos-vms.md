@@ -179,6 +179,24 @@ JPEG:  paravirtualized:JPEG Video Encoder                             HW=true
 - **Re-run amfree after rebuilds.** The AMFI exemption is CDHash-based.
 - **Tested on** M4 Mac, macOS Tahoe host and guest. The APIs appear to have been present since at least Ventura.
 
+## Update: Other Private AVP Devices
+
+The Virtualization.framework XPC service (AVP = Apple Virtualization Platform) gates access to private paravirt devices through individual `com.apple.virtualization.avp.*` entitlements. Beyond VideoToolbox and M2Scaler, these private devices are also present:
+
+| Entitlement | Device |
+|---|---|
+| `com.apple.virtualization.avp.neural-engine-device` | Apple Neural Engine (ANE) |
+| `com.apple.virtualization.avp.fairplay-device` | FairPlay DRM |
+| `com.apple.virtualization.avp.biometric-device` | Touch ID / biometrics |
+| `com.apple.virtualization.avp.hid-touch-screen` | Touch screen input |
+| `com.apple.virtualization.avp.hid-bridge` | HID bridge |
+| `com.apple.virtualization.avp.power-source-device` | Power source |
+| `com.apple.virtualization.avp.usb-device-controller` | USB device controller |
+| `com.apple.virtualization.avp.configuration-registers` | Configuration registers |
+| `com.apple.virtualization.avp.ctrr-device` | CTRR device |
+
+The Neural Engine device (`_VZMacNeuralEngineDeviceConfiguration`) uses the guest-side kext `AppleVirtIONeuralEngineDevice.kext`, which ships with macOS. When attached, it exposes the host's ANE to the guest via VirtIO, allowing Core ML workloads to dispatch to hardware.
+
 ---
 
 With this in place, you have a fully hardware-accelerated macOS desktop environment running inside a VM -- a jail for your AI agents or OpenClaw shenanigans. Enjoy!
